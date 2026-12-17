@@ -29,9 +29,18 @@ func createGrid(rows int, cols int) Grid {
 	return Grid{Rows: rows, Cols: cols, Cells: cells}
 }
 
-func printGrid(grid Grid) {
+func printGrid(grid *Grid) {
 	for _, row := range grid.Cells {
-		fmt.Println(row)
+		for _, cell := range row {
+			if cell.isVisited {
+				fmt.Print(1, " ")
+			} else if cell.isStarterPoint {
+				fmt.Print(2, " ")
+			} else {
+				fmt.Print(0, " ")
+			}
+		}
+		fmt.Println()
 	}
 }
 
@@ -41,8 +50,4 @@ func setStarterPointOnGrid(locationRow int, locationColumn int, grid *Grid) {
 		Row: locationRow,
 		Col: locationColumn,
 	}
-}
-
-func getStarterPointOnGrid(grid Grid) {
-
 }

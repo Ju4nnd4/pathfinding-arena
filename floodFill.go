@@ -1,9 +1,10 @@
 package main
 
 var adjacentDirections = []Coord{
-	{Row: -1, Col: -1}, {Row: -1, Col: 0}, {Row: -1, Col: 1},
-	{Row: 0, Col: -1}, {Row: 0, Col: 1},
-	{Row: 1, Col: -1}, {Row: 1, Col: 0}, {Row: 1, Col: 1},
+	{Row: -1, Col: 0}, // arriba
+	{Row: 1, Col: 0},  // abajo
+	{Row: 0, Col: -1}, // izquierda
+	{Row: 0, Col: 1},  // derecha
 }
 
 func markNeighborsVisited(grid *Grid) {
@@ -29,7 +30,7 @@ func markNeighborsVisitedAt(grid *Grid, target Coord) {
 	}
 }
 
-func isWithinBounds(grid *Grid, row, col int) bool {
+func isWithinBounds(grid *Grid, row int, col int) bool {
 	return row >= 0 && row < grid.Rows &&
 		col >= 0 && col < grid.Cols
 }
